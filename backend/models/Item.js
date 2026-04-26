@@ -27,6 +27,12 @@ const itemSchema = new mongoose.Schema(
       default: "",
       trim: true,
     },
+    discountpercentage: {
+      type: Number,
+      required: [true, "Discount percentage is required"],
+      min: [0, "Discount percentage cannot be negative"],
+      max: [100, "Discount percentage cannot be more than 100"],
+    },
   },
   { timestamps: true }
 );
